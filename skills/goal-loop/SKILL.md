@@ -1,18 +1,17 @@
 ---
-name: goal-loop
-description: "Use when a user asks an agent to pursue a multi-step goal, coordinate long-running tasks, resume interrupted work, verify completion, or distribute work between local and cloud agents."
-version: "1.0.0"
-author: "Ali Assiri"
-category: workflow
-tags: [agents, orchestration, verification, goals]
-source: self
-source_type: self
-license: Apache-2.0
-metadata:
-  author: "Ali Assiri"
-  version: "1.0.0"
-  homepage: "https://github.com/3ssiri/assiri-skills"
+"name": "goal-loop"
+"description": "Use when a user asks an agent to pursue a multi-step goal, coordinate long-running tasks, resume interrupted work, verify completion, or distribute work between local and cloud agents."
+"license": "Apache-2.0"
+"metadata":
+  "author": "Ali Assiri"
+  "version": "1.0.0"
+  "homepage": "https://github.com/3ssiri/assiri-skills"
+  "category": "workflow"
+  "tags": "agents, orchestration, verification, goals"
+  "source": "self"
+  "source_type": "self"
 ---
+
 # GoalLoop | حلقة الهدف
 
 GoalLoop is a portable operating method for persistent, evidence-based task execution. It is a skill, not a scheduling service or a promise that every agent can run unattended.

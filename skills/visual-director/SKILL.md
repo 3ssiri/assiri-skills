@@ -1,20 +1,18 @@
 ---
-name: visual-director
-description: "Route image intent to reusable visual templates, Arabic/RTL rules, project profiles, and model-aware production prompts."
-version: "1.0.0"
-category: design
-risk: safe
-source: self
-source_type: self
-date_added: "2026-08-22"
-author: "Ali Assiri"
-tags: [image-generation, visual-design, prompt-engineering, arabic, rtl, agents]
-tools: [claude, codex, cursor, gemini]
-license: Apache-2.0
-metadata:
-  author: "Ali Assiri"
-  version: "1.0.0"
-  homepage: "https://github.com/3ssiri/assiri-skills"
+"name": "visual-director"
+"description": "Route image intent to reusable visual templates, Arabic/RTL rules, project profiles, and model-aware production prompts."
+"license": "Apache-2.0"
+"metadata":
+  "author": "Ali Assiri"
+  "version": "1.0.0"
+  "homepage": "https://github.com/3ssiri/assiri-skills"
+  "category": "design"
+  "risk": "safe"
+  "source": "self"
+  "source_type": "self"
+  "date_added": "2026-08-22"
+  "tags": "image-generation, visual-design, prompt-engineering, arabic, rtl, agents"
+  "tools": "claude, codex, cursor, gemini"
 ---
 
 # Visual Director

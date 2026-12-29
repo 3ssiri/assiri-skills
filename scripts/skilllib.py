@@ -297,27 +297,35 @@ def validate_skill(skill: Skill) -> tuple[list[str], list[str]]:
             elif len(description) > 1024:
                 errors.append("description must be at most 1024 characters")
 
-    if "version" not in md or md["version"] == "":
-        warnings.append("version is recommended for reproducibility")
+    allowed = {"name", "description", "license", "compatibility", "metadata", "allowed-tools"}
+    for field in sorted(set(md) - allowed):
+        errors.append(f"unsupported frontmatter field: {field}")
+    for field in ("license", "compatibility", "allowed-tools"):
+        if field in md and not isinstance(md[field], str):
+            errors.append(f"{field} must be a string")
+    if isinstance(md.get("compatibility"), str) and not 1 <= len(md["compatibility"].strip()) <= 500:
+        errors.append("compatibility must be 1..500 characters")
+    info = md.get("metadata", {})
+    if not isinstance(info, dict):
+        errors.append("metadata must be a mapping of strings to strings")
+        info = {}
     else:
-        raw_version = md["version"]
-        if not isinstance(raw_version, str):
-            errors.append("version must be a string")
-        elif not SEMVER_RE.fullmatch(raw_version.strip()):
-            errors.append("version should use SemVer 2.0.0, e.g. 1.0.0 or 1.0.0-alpha+build")
-
-    raw_author = md.get("author")
-    if raw_author is None or not isinstance(raw_author, str) or not raw_author.strip():
+        for key, value in info.items():
+            if not isinstance(key, str) or not isinstance(value, str):
+                errors.append(f"metadata field {key!r} must be a string")
+    version = info.get("version")
+    if not version:
+        warnings.append("version is recommended for reproducibility")
+    elif not isinstance(version, str) or not SEMVER_RE.fullmatch(version.strip()):
+        errors.append("version should use SemVer 2.0.0, e.g. 1.0.0 or 1.0.0-alpha+build")
+    author = info.get("author")
+    if not isinstance(author, str) or not author.strip():
         warnings.append("author is recommended")
-
+    # Legacy invalid values still receive clear diagnostics while the fields are rejected.
     tags = md.get("tags")
-    if tags is not None and (
-        not isinstance(tags, list) or any(not isinstance(tag, str) for tag in tags)
-    ):
+    if tags is not None and (not isinstance(tags, list) or any(not isinstance(tag,str) for tag in tags)):
         errors.append("tags must be a list of strings")
-
-    category = md.get("category")
-    if category is not None and not isinstance(category, str):
+    if "category" in md and not isinstance(md["category"], str):
         errors.append("category must be a string")
 
     body_lines = skill.body.count("\n") + 1 if skill.body else 0

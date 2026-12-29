@@ -150,8 +150,8 @@ class ToolingTests(unittest.TestCase):
         )
         md, body = parse_frontmatter(rendered)
         self.assertEqual(md["description"], description)
-        self.assertEqual(md["version"], "0.1.0")
-        self.assertEqual(md["author"], "3ssiri")
+        self.assertEqual(md["metadata"]["version"], "0.1.0")
+        self.assertEqual(md["metadata"]["author"], "3ssiri")
         self.assertIn("# sample-skill", body)
 
     def test_skill_template_round_trips_control_characters(self):
@@ -174,7 +174,7 @@ class ToolingTests(unittest.TestCase):
             root.mkdir()
             file = root / "SKILL.md"
             file.write_text(
-                "---\nname: sample-skill\ndescription: \"Sample.\"\nversion: \"1.0.0\"\nauthor: test\n---\n# Sample\n",
+                "---\nname: sample-skill\ndescription: \"Sample.\"\nmetadata:\n  version: \"1.0.0\"\n  author: test\n---\n# Sample\n",
                 encoding="utf-8",
             )
             metadata, body = parse_frontmatter(file.read_text(encoding="utf-8"))
@@ -279,7 +279,7 @@ class ToolingTests(unittest.TestCase):
             root.mkdir()
             file = root / "SKILL.md"
             file.write_text(
-                "---\nname: sample-skill\ndescription: \"Sample.\"\nversion: \"1.0.0\"\nauthor: test\n---\n# Sample\n",
+                "---\nname: sample-skill\ndescription: \"Sample.\"\nmetadata:\n  version: \"1.0.0\"\n  author: test\n---\n# Sample\n",
                 encoding="utf-8",
             )
             (root / ".env.production").write_text("SECRET=x", encoding="utf-8")
@@ -295,7 +295,7 @@ class ToolingTests(unittest.TestCase):
             root.mkdir()
             file = root / "SKILL.md"
             file.write_text(
-                "---\nname: sample-skill\ndescription: \"Sample.\"\nversion: \"1.0.0\"\nauthor: test\n---\n# Sample\n",
+                "---\nname: sample-skill\ndescription: \"Sample.\"\nmetadata:\n  version: \"1.0.0\"\n  author: test\n---\n# Sample\n",
                 encoding="utf-8",
             )
             (root / ".env.example").write_text("TOKEN=", encoding="utf-8")
