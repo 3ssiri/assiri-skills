@@ -1,20 +1,18 @@
 ---
-name: arabic-video-overlay
-description: "Add stylish Arabic subtitles, branding badges, social handles, and avatars to videos using FFmpeg and HTML/Playwright rendering with Cairo font."
-version: "1.0.1"
-category: media
-risk: safe
-source: self
-source_type: self
-date_added: "2026-09-04"
-author: "Ali Assiri"
-tags: [video, audio, subtitles, arabic, rtl, ffmpeg, cairo, overlay, branding]
-tools: [ffmpeg, playwright, python]
-license: Apache-2.0
-metadata:
-  author: "Ali Assiri"
-  version: "1.0.1"
-  homepage: "https://github.com/3ssiri/assiri-skills"
+"name": "arabic-video-overlay"
+"description": "Add stylish Arabic subtitles, branding badges, social handles, and avatars to videos using FFmpeg and HTML/Playwright rendering with Cairo font."
+"license": "Apache-2.0"
+"metadata":
+  "author": "Ali Assiri"
+  "version": "1.0.1"
+  "homepage": "https://github.com/3ssiri/assiri-skills"
+  "category": "media"
+  "risk": "safe"
+  "source": "self"
+  "source_type": "self"
+  "date_added": "2026-09-04"
+  "tags": "video, audio, subtitles, arabic, rtl, ffmpeg, cairo, overlay, branding"
+  "tools": "ffmpeg, playwright, python"
 ---
 
 # Arabic Video Overlay

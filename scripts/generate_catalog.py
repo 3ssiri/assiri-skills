@@ -37,8 +37,11 @@ def render_catalog(root: Path) -> str:
     for skill in discover_skills(root):
         md = skill.metadata
         name = _catalog_string(md, "name", skill.root.name)
-        version = _catalog_string(md, "version", "—")
-        category = _markdown_cell(_catalog_string(md, "category", "—"))
+        info = md.get("metadata", md)  # legacy catalog diagnostics only
+        if not isinstance(info, dict):
+            raise ValueError("catalog metadata must be a mapping")
+        version = _markdown_cell(_catalog_string(info, "version", "—"))
+        category = _markdown_cell(_catalog_string(info, "category", "—"))
         description = _markdown_cell(_catalog_string(md, "description", ""))
         rows.append(f"| [`{name}`](skills/{skill.root.name}/) | {version} | {category} | {description} |")
     return HEADER + "\n".join(rows) + ("\n" if rows else "")

@@ -1,20 +1,18 @@
 ---
-name: ui-design-reference-router
-description: "Route UI/UX and web-interface work to a focused set of curated references for design direction, product flows, page patterns, components, motion, 3D, assets, and AI builders before implementation."
-version: "1.0.0"
-category: design
-risk: safe
-source: self
-source_type: self
-date_added: "2026-10-05"
-author: "Ali Assiri"
-tags: [ui, ux, web-design, components, motion, 3d, references, agents]
-tools: [claude, codex, cursor, gemini, opencode]
-license: Apache-2.0
-metadata:
-  author: "Ali Assiri"
-  version: "1.0.0"
-  homepage: "https://github.com/3ssiri/assiri-skills"
+"name": "ui-design-reference-router"
+"description": "Route UI/UX and web-interface work to a focused set of curated references for design direction, product flows, page patterns, components, motion, 3D, assets, and AI builders before implementation."
+"license": "Apache-2.0"
+"metadata":
+  "author": "Ali Assiri"
+  "version": "1.0.0"
+  "homepage": "https://github.com/3ssiri/assiri-skills"
+  "category": "design"
+  "risk": "safe"
+  "source": "self"
+  "source_type": "self"
+  "date_added": "2026-10-05"
+  "tags": "ui, ux, web-design, components, motion, 3d, references, agents"
+  "tools": "claude, codex, cursor, gemini, opencode"
 ---
 
 # UI Design Reference Router

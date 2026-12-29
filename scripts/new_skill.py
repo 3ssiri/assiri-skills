@@ -19,10 +19,7 @@ def render_skill_template(
     metadata = {
         "name": name,
         "description": description,
-        "version": version,
-        "author": author,
-        "source": "self",
-        "source_type": "self",
+        "metadata": {"version": version, "author": author, "source": "self", "source_type": "self"},
     }
     body = template_body.replace("{{name}}", name).lstrip("\n")
     return dump_frontmatter(metadata) + "\n" + body
