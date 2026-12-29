@@ -1,0 +1,40 @@
+{
+  "goal_id": "example",
+  "objective": "Deliver a verified result",
+  "scope": {
+    "allowed": [
+      "review authorized inputs"
+    ],
+    "forbidden": [
+      "unapproved external writes",
+      "new spending",
+      "private data transfer"
+    ]
+  },
+  "criteria": [
+    {
+      "id": "example-check",
+      "predicate": "Observable result meets agreed criteria",
+      "status": "UNPROVEN",
+      "evidence_kind": "actual receipt",
+      "independent_required": false,
+      "read_only_enforcement_required": false
+    }
+  ],
+  "tasks": [
+    {
+      "id": "first",
+      "depends_on": [],
+      "owner": "assigned-executor",
+      "writes": []
+    }
+  ],
+  "limits": {
+    "time_limit": "explicit deadline",
+    "attempts_per_provider": 2,
+    "additional_spend": "only expressly authorized",
+    "resource_gate": "host-specific measured capacity"
+  },
+  "owner_gates": [],
+  "cancelled": false
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://skills.sh/schemas/skills.sh.schema.json",
+  "groupings": [
+    {
+      "title": "Visual and Creative",
+      "skills": [
+        "ui-design-reference-router",
+        "visual-director",
+        "arabic-video-overlay"
+      ]
+    },
+    {
+      "title": "Agent Workflow",
+      "skills": [
+        "goal-loop"
+      ]
+    }
+  ]
+}
